@@ -1,113 +1,121 @@
+
 <template>
     <div id="app">
-        <nav class="main-nav">
-            <div class="nav-container">
-                <div class="logo">Генератор цветовых палитр</div>
-                <div class="nav-links">
-                    <router-link to="/" class="nav-link"
-                        >Базовый генератор</router-link
-                    >
-                    <router-link to="/advanced" class="nav-link"
-                        >Продвинутые инструменты</router-link
-                    >
+        <header class="header">
+            <div class="header-content">
+                <div class="site-title">
+                    <h1>Палитра цветов</h1>
+                    <p>Создание и управление цветовыми схемами</p>
                 </div>
+                
+                <nav class="navigation">
+                    <router-link to="/" class="nav-link">
+                        Создание
+                    </router-link>
+                    <router-link to="/advanced" class="nav-link">
+                        Анализ
+                    </router-link>
+                </nav>
             </div>
-        </nav>
+        </header>
 
-        <main>
+        <main class="main">
             <router-view />
         </main>
 
-        <footer class="main-footer">
-            <p>Создано на Vue 3 — проект генератора палитр</p>
+        <footer class="footer">
+            <div class="footer-content">
+                <!-- Футер оставлен пустым, как просили -->
+            </div>
         </footer>
     </div>
 </template>
 
 <script setup></script>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+<style scoped>
+.header {
+  background: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 0 20px;
 }
 
-body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
-        Ubuntu, Cantarell, sans-serif;
-    background: #f8f9fa;
-    color: #212529;
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-#app {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+.site-title h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 4px;
 }
 
-.main-nav {
-    background: white;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+.site-title p {
+  font-size: 14px;
+  color: #666666;
 }
 
-.nav-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 1rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-size: 1.25rem;
-    font-weight: bold;
-    color: #212529;
-}
-
-.nav-links {
-    display: flex;
-    gap: 1.5rem;
+.navigation {
+  display: flex;
+  gap: 20px;
 }
 
 .nav-link {
-    color: #495057;
-    text-decoration: none;
-    font-weight: 500;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    transition: all 0.2s;
+  color: #333333;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: background 0.2s;
 }
 
 .nav-link:hover {
-    background: #f8f9fa;
-    color: #007bff;
+  background: #f5f5f5;
 }
 
 .nav-link.router-link-active {
-    background: #007bff;
-    color: white;
+  background: #f0f0f0;
+  color: #000000;
 }
 
-main {
-    flex: 1;
-    padding: 1rem 0;
+.main {
+  flex: 1;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
 }
 
-.main-footer {
-    background: white;
-    border-top: 1px solid #dee2e6;
-    padding: 1.5rem;
+.footer {
+  background: #f9f9f9;
+  border-top: 1px solid #e0e0e0;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  /* Футер пустой, как просили */
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
     text-align: center;
-    color: #6c757d;
-    margin-top: 2rem;
-}
-
-.main-footer p {
-    margin: 0;
+    gap: 16px;
+  }
+  
+  .navigation {
+    width: 100%;
+    justify-content: center;
+  }
 }
 </style>

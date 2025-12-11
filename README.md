@@ -1,216 +1,229 @@
-# 🎨 Color Palette Generator
+# 🎨 Генератор цветовых палитр
 
-An interactive Vue.js web application for creating, managing, and exporting color palettes. A useful tool for designers, developers, and anyone working with visual content.
+Интерактивное веб-приложение на Vue.js для создания, управления и экспорта цветовых палитр. Полезный инструмент для дизайнеров, разработчиков и всех, кто работает с визуальным контентом.
 
-![Basic Generator](https://github.com/user-attachments/assets/7c4194e6-3f55-4565-8ae6-87f2eea56711)
+## 🚀 Возможности
 
-## 🚀 Features
+### Практика 27: Базовый функционал
 
-### Practice 27: Basic Functionality
+#### Система генерации палитр
+- **Случайная генерация**: Создавайте 5 гармоничных цветов одним кликом
+- **Горизонтальное отображение**: Цвета отображаются в виде карточек в горизонтальной полосе
+- **HEX-значения**: Каждый цвет показывает свое HEX-значение (например, #FF6B6B)
 
-#### Palette Generation System
-- **Random Palette Generation**: Generate 5 harmonious colors with a single click
-- **Horizontal Color Display**: Colors displayed as cards in a horizontal strip
-- **HEX Display**: Each color shows its HEX value (e.g., #FF6B6B)
+#### Управление отдельными цветами
+- **Копирование по клику**: Нажмите на любую карточку цвета, чтобы скопировать HEX-значение
+- **Уведомление о копировании**: Визуальная обратная связь при успешном копировании
+- **Блокировка цветов**: Закрепляйте понравившиеся цвета при генерации новых палитр
 
-#### Individual Color Management
-- **Click to Copy**: Click on any color card to copy its HEX value to clipboard
-- **Copy Notification**: Visual feedback when color is successfully copied
-- **Lock Colors**: Pin favorite colors to keep them when generating new palettes
+#### Базовые инструменты настройки
+- **Настройка количества**: Выбирайте между 3, 5 или 7 цветами в палитре
+- **Переключение формата**: Переключайтесь между HEX и RGB форматами
+- **Локальное хранение**: Текущая палитра автоматически сохраняется в localStorage
 
-#### Basic Configuration Tools
-- **Adjustable Count**: Choose between 3, 5, or 7 colors in your palette
-- **Format Toggle**: Switch between HEX and RGB display formats
-- **Local Storage**: Current palette automatically saved to localStorage
+#### Простой просмотрщик
+- **Предпросмотр интерфейса**: Смотрите палитру в макетах элементов (кнопка, карточка, заголовок)
+- **Светлый/темный режим**: Переключайте фон для проверки контраста
 
-#### Simple Previewer
-- **UI Preview**: See palette in mock interface elements (button, card, heading)
-- **Light/Dark Mode**: Toggle background to test color contrast
+### Практика 28: Расширенные функции
 
-### Practice 28: Advanced Features
+![Расширенные инструменты](https://github.com/user-attachments/assets/592cee2a-4566-4eb6-9b6b-60f6abcb9c28)
 
-![Advanced Tools](https://github.com/user-attachments/assets/592cee2a-4566-4eb6-9b6b-60f6abcb9c28)
+#### Продвинутая генерация
+- **Генерация от базового цвета**: Создавайте палитры из выбранного базового цвета
+- **Типы палитр**:
+  - Аналоговая: Смежные цвета на цветовом круге
+  - Монохромная: Вариации одного оттенка
+  - Триадная: Три равноудаленных цвета на цветовом круге
+  - Комплементарная: Противоположные цвета на цветовом круге
+- **Генерация по настроению**:
+  - 🌊 Спокойная: Синие и зеленые цвета с низкой насыщенностью
+  - ⚡ Энергичная: Красные, оранжевые и желтые цвета с высокой насыщенностью
+  - 💼 Профессиональная: Синие цвета с умеренной насыщенностью
 
-#### Advanced Generation
-- **Base Color Generation**: Generate palettes from a selected base color
-- **Palette Types**:
-  - Analogous: Colors adjacent on the color wheel
-  - Monochromatic: Variations of a single hue
-  - Triadic: Three colors equally spaced on the color wheel
-  - Complementary: Opposite colors on the color wheel
-- **Mood-Based Generation**:
-  - 🌊 Calm: Blues and greens with lower saturation
-  - ⚡ Energetic: Reds, oranges, and yellows with high saturation
-  - 💼 Professional: Blues with moderate saturation
+#### Анализ и доступность
+- **Проверка контраста WCAG**: Тестируйте коэффициенты контраста между любыми двумя цветами
+- **Уровни доступности**: Показывает соответствие стандартам AA/AAA для обычного и крупного текста
+- **Визуальный предпросмотр**: Смотрите выбранные цветовые комбинации в реальном времени
+- **Рекомендации**: Предупреждения, когда цвета не соответствуют стандартам доступности
 
-#### Analysis & Accessibility Tools
-- **WCAG Contrast Checker**: Test contrast ratios between any two colors
-- **Accessibility Levels**: Shows AA/AAA compliance for normal and large text
-- **Visual Preview**: See selected color combinations in real-time
-- **Recommendations**: Warnings when colors don't meet accessibility standards
+#### Управление библиотекой палитр
+- **Сохранение палитр**: Сохраняйте палитры с пользовательскими названиями
+- **Система тегов**: Добавляйте теги через запятую для организации
+- **Поиск и фильтрация**: Ищите палитры по названию или тегам
+- **Избранное**: Отмечайте палитры как избранные для быстрого доступа
+- **Загрузка и редактирование**: Перезагружайте сохраненные палитры для дальнейшего редактирования
+- **Удаление**: Удаляйте ненужные палитры
 
-#### Palette Library Management
-- **Save Palettes**: Store palettes with custom names
-- **Tagging System**: Add comma-separated tags for organization
-- **Search & Filter**: Find palettes by name or tags
-- **Favorites**: Mark palettes as favorites for quick access
-- **Load & Edit**: Reload saved palettes for further editing
-- **Delete**: Remove unwanted palettes
+#### Экспорт и интеграция
+- **Несколько форматов экспорта**:
+  - CSS-переменные: Формат `:root` для CSS
+  - SCSS-переменные: Формат `$variable` для Sass
+  - Конфигурация Tailwind: Готовые настройки для Tailwind
+  - JSON: Структурированный формат данных
+- **Копирование в один клик**: Копируйте сгенерированный код в буфер обмена
+- **Предпросмотр в реальном времени**: Видите обновление кода экспорта при изменении палитр
 
-#### Export & Integration
-- **Multiple Export Formats**:
-  - CSS Variables: `:root` format for CSS
-  - SCSS Variables: `$variable` format for Sass
-  - Tailwind Config: Ready-to-use Tailwind configuration
-  - JSON: Structured data format
-- **One-Click Copy**: Copy generated code to clipboard
-- **Real-time Preview**: See export code update as you modify palettes
+## 🛠️ Технологический стек
 
-## 🛠️ Technical Stack
+- **Vue 3**: Использование Composition API с `<script setup>`
+- **Vue Router**: Навигация между базовым и расширенным представлениями
+- **Vite**: Быстрый инструмент разработки и сборки
+- **Реактивное управление состоянием**: Использование реактивной системы Vue
+- **localStorage**: Постоянное хранение данных
+- **Современный CSS**: Скоупированные стили с переходами
 
-- **Vue 3**: Using Composition API with `<script setup>`
-- **Vue Router**: Navigation between Basic and Advanced views
-- **Vite**: Fast development and build tool
-- **Reactive State Management**: Using Vue's reactivity system
-- **localStorage**: Persistent data storage
-- **Modern CSS**: Scoped styles with transitions
-
-## 📦 Installation
+## 📦 Установка
 
 ```bash
-# Clone the repository
-git clone <repository-url>
+# Клонируйте репозиторий
+git clone <ссылка-на-репозиторий>
 cd Front5
 
-# Install dependencies
+# Установите зависимости
 npm install
 
-# Run development server
+# Запустите сервер разработки
 npm run dev
 
-# Build for production
+# Соберите проект для production
 npm run build
 
-# Preview production build
+# Предпросмотр production-сборки
 npm run preview
-```
+🎯 Использование
+Страница базового генератора
+Сгенерируйте палитру: Нажмите кнопку "Сгенерировать случайную палитру"
 
-## 🎯 Usage
+Настройте параметры: Выберите количество цветов (3, 5 или 7) и формат (HEX/RGB)
 
-### Basic Generator Page
+Копируйте цвета: Нажмите на любую карточку цвета, чтобы скопировать его значение
 
-1. **Generate a Palette**: Click the "Generate Random Palette" button
-2. **Adjust Settings**: Choose number of colors (3, 5, or 7) and format (HEX/RGB)
-3. **Copy Colors**: Click on any color card to copy its value
-4. **Lock Colors**: Click the lock icon to keep specific colors when regenerating
-5. **Test UI**: View your palette applied to sample UI components
-6. **Toggle Background**: Switch between light and dark backgrounds for contrast testing
+Блокируйте цвета: Нажмите на иконку замка, чтобы сохранить конкретные цвета при повторной генерации
 
-### Advanced Tools Page
+Протестируйте интерфейс: Посмотрите вашу палитру, примененную к примерным компонентам UI
 
-1. **Generate from Base Color**: 
-   - Pick a base color using the color picker
-   - Select a palette type (Analogous, Monochromatic, etc.)
-   - Click "Generate from Base Color"
+Переключайте фон: Переключайтесь между светлым и темным фоном для проверки контраста
 
-2. **Generate by Mood**:
-   - Click one of the mood buttons (Calm, Energetic, Professional)
-   - Palette automatically generates with appropriate color characteristics
+Страница расширенных инструментов
+Генерация от базового цвета:
 
-3. **Check Accessibility**:
-   - Select foreground and background colors from dropdowns
-   - View contrast ratio and WCAG compliance levels
-   - See visual preview of text on background
+Выберите базовый цвет с помощью палитры цветов
 
-4. **Export Palette**:
-   - Choose export format (CSS, SCSS, Tailwind, JSON)
-   - Click "Copy to Clipboard" to use in your project
+Выберите тип палитры (Аналоговая, Монохромная и т.д.)
 
-5. **Save & Manage Palettes**:
-   - Enter a name and tags for your palette
-   - Click "Save Current Palette"
-   - Use search to find saved palettes
-   - Load, favorite, or delete palettes as needed
+Нажмите "Сгенерировать от базового цвета"
 
-## 🎨 Color Utility Functions
+Генерация по настроению:
 
-The application includes comprehensive color manipulation utilities:
+Нажмите одну из кнопок настроения (Спокойное, Энергичное, Профессиональное)
 
-- HSL to HEX conversion
-- HEX to RGB conversion
-- RGB to HSL conversion
-- Contrast ratio calculation (WCAG 2.0)
-- Relative luminance calculation
-- Accessibility level determination
+Палитра автоматически генерируется с соответствующими характеристиками цветов
 
-## 📱 Responsive Design
+Проверка доступности:
 
-The application is fully responsive and works on:
-- Desktop computers
-- Tablets
-- Mobile devices
+Выберите цвета переднего плана и фона из выпадающих списков
 
-## 🔒 Data Persistence
+Просмотрите коэффициент контраста и уровни соответствия WCAG
 
-- Current palette saved to localStorage automatically
-- Saved palettes persist across browser sessions
-- No server required - all data stored locally
+Увидите визуальный предпросмотр текста на фоне
 
-## 🌐 Browser Support
+Экспорт палитры:
 
-- Modern browsers (Chrome, Firefox, Safari, Edge)
-- Requires JavaScript enabled
-- Clipboard API support for copy functionality
+Выберите формат экспорта (CSS, SCSS, Tailwind, JSON)
 
-## 📝 Project Structure
+Нажмите "Скопировать в буфер обмена" для использования в вашем проекте
 
-```
+Сохранение и управление палитрами:
+
+Введите название и теги для вашей палитры
+
+Нажмите "Сохранить текущую палитру"
+
+Используйте поиск для нахождения сохраненных палитр
+
+Загружайте, добавляйте в избранное или удаляйте палитры по необходимости
+
+🎨 Утилиты для работы с цветом
+Приложение включает комплексные утилиты для манипуляции цветами:
+
+Конвертация HSL в HEX
+
+Конвертация HEX в RGB
+
+Конвертация RGB в HSL
+
+Расчет коэффициента контраста (WCAG 2.0)
+
+Расчет относительной яркости
+
+Определение уровня доступности
+
+📱 Адаптивный дизайн
+Приложение полностью адаптивно и работает на:
+
+Настольных компьютерах
+
+Планшетах
+
+Мобильных устройствах
+
+🔒 Сохранение данных
+Текущая палитра автоматически сохраняется в localStorage
+
+Сохраненные палитры сохраняются между сессиями браузера
+
+Не требуется сервер - все данные хранятся локально
+
+🌐 Поддержка браузеров
+Современные браузеры (Chrome, Firefox, Safari, Edge)
+
+Требуется включенный JavaScript
+
+Поддержка Clipboard API для функционала копирования
+
+📝 Структура проекта
+text
 src/
 ├── components/
-│   ├── ColorCard.vue           # Individual color display card
-│   ├── PalettePreview.vue      # UI mockup preview
-│   ├── Notification.vue        # Toast notifications
-│   ├── AccessibilityChecker.vue # WCAG contrast checker
-│   ├── ExportPanel.vue         # Export functionality
-│   └── SavedPalettes.vue       # Palette library
+│   ├── ColorCard.vue           # Карточка отображения отдельного цвета
+│   ├── PalettePreview.vue      # Предпросмотр макета интерфейса
+│   ├── Notification.vue        # Всплывающие уведомления
+│   ├── AccessibilityChecker.vue # Проверка контраста WCAG
+│   ├── ExportPanel.vue         # Функционал экспорта
+│   └── SavedPalettes.vue       # Библиотека палитр
 ├── views/
-│   ├── Generator.vue           # Basic generator page
-│   └── Advanced.vue            # Advanced tools page
+│   ├── Generator.vue           # Страница базового генератора
+│   └── Advanced.vue            # Страница расширенных инструментов
 ├── router/
-│   └── index.js                # Vue Router configuration
+│   └── index.js                # Конфигурация Vue Router
 ├── utils/
-│   └── colorUtils.js           # Color manipulation utilities
-├── App.vue                     # Main app component
-├── main.js                     # App entry point
-└── style.css                   # Global styles
-```
+│   └── colorUtils.js           # Утилиты для работы с цветами
+├── App.vue                     # Главный компонент приложения
+├── main.js                     # Точка входа приложения
+└── style.css                   # Глобальные стили
+🎓 Освоенные учебные цели
+Практика 27 (Базовый уровень)
+✅ Использование Vue 3 Composition API
+✅ Реактивное управление состоянием
+✅ Директивы v-for, v-if, v-model
+✅ Вычисляемые свойства
+✅ Обработка событий
+✅ Интеграция с localStorage
 
-## 🎓 Learning Objectives Covered
+Практика 28 (Продвинутый уровень)
+✅ Реализация Vue Router
+✅ Пропсы и эмиты компонентов
+✅ Компоненты с пользовательским v-model
+✅ Наблюдатели для реактивных изменений
+✅ Алгоритмы продвинутой теории цвета
+✅ Стандарты доступности WCAG
 
-### Practice 27 (Basic)
-✅ Vue 3 Composition API usage  
-✅ Reactive state management  
-✅ v-for, v-if, v-model directives  
-✅ Computed properties  
-✅ Event handling  
-✅ localStorage integration  
+🤝 Вклад в проект
+Не стесняйтесь отправлять предложения по улучшению и сообщения об ошибках!
 
-### Practice 28 (Advanced)
-✅ Vue Router implementation  
-✅ Component props and emits  
-✅ Custom v-model components  
-✅ Watchers for reactive changes  
-✅ Advanced color theory algorithms  
-✅ WCAG accessibility standards  
+📄 Лицензия
+Этот проект создан для образовательных целей.
 
-## 🤝 Contributing
-
-Feel free to submit issues and enhancement requests!
-
-## 📄 License
-
-This project is created for educational purposes.
-
-## 👨‍💻 Author
-
-Created as part of the Vue.js Color Palette Generator project - Practices 27 & 28.
+👨‍💻 Автор
+Создано в рамках проекта Генератора цветовых палитр на Vue.js - Практики 27 & 28.

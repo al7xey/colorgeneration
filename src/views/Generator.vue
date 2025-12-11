@@ -1,21 +1,19 @@
+
 <template>
-    <div class="generator-view">
-        <div class="header">
-            <h1>Генератор цветовых палитр</h1>
-            <p>Создавайте красивые, гармоничные палитры для ваших проектов</p>
+    <div class="generator-page">
+        <div class="page-header">
+            <h1>Создание палитры</h1>
+            <p>Генерация случайных цветовых схем</p>
         </div>
 
-        <div class="controls">
+        <div class="controls-section">
             <div class="control-group">
                 <label>Количество цветов:</label>
-                <div class="button-group">
+                <div class="number-buttons">
                     <button
                         v-for="count in [3, 5, 7]"
                         :key="count"
-                        @click="
-                            colorCount = count;
-                            generateNewPalette();
-                        "
+                        @click="setColorCount(count)"
                         :class="{ active: colorCount === count }"
                     >
                         {{ count }}
@@ -25,7 +23,7 @@
 
             <div class="control-group">
                 <label>Формат отображения:</label>
-                <div class="button-group">
+                <div class="format-buttons">
                     <button
                         @click="displayFormat = 'HEX'"
                         :class="{ active: displayFormat === 'HEX' }"
@@ -41,23 +39,26 @@
                 </div>
             </div>
 
-            <button class="generate-button" @click="generateNewPalette">
-                Сгенерировать случайную палитру
+            <button class="generate-button" @click="generatePalette">
+                Сгенерировать палитру
             </button>
         </div>
 
-        <div class="palette-display">
-            <ColorCard
-                v-for="color in colors"
-                :key="color.id"
-                :color="color"
-                :display-format="displayFormat"
-                @copy="handleCopy"
-                @toggle-lock="toggleLock"
-            />
+        <div class="palette-section">
+            <div class="palette-container">
+                <ColorCard
+                    v-for="(color, index) in colors"
+                    :key="color.id"
+                    :color="color"
+                    :display-format="displayFormat"
+                    :color-index="index"
+                    @copy="handleCopy"
+                    @toggle-lock="toggleLock"
+                />
+            </div>
         </div>
 
-        <div class="advanced-section">
+        <div class="preview-section">
             <PalettePreview :colors="colors" />
         </div>
 
@@ -77,11 +78,10 @@ const colorCount = ref(5);
 const displayFormat = ref('HEX');
 const notification = ref('');
 
-const generateNewPalette = () => {
+const generatePalette = () => {
     const lockedColors = colors.value.filter((c) => c.locked);
     const newColors = generateRandomPalette(colorCount.value);
 
-    // Keep locked colors in their positions
     if (lockedColors.length > 0) {
         lockedColors.forEach((lockedColor) => {
             const index = colors.value.findIndex(
@@ -94,13 +94,18 @@ const generateNewPalette = () => {
     }
 
     colors.value = newColors;
-    savePaletteToLocalStorage();
+    savePalette();
+};
+
+const setColorCount = (count) => {
+    colorCount.value = count;
+    generatePalette();
 };
 
 const handleCopy = async (colorValue) => {
     const success = await copyToClipboard(colorValue);
     if (success) {
-        notification.value = `Скопировано ${colorValue} в буфер обмена!`;
+        notification.value = `Скопировано: ${colorValue}`;
         setTimeout(() => {
             notification.value = '';
         }, 2500);
@@ -111,16 +116,16 @@ const toggleLock = (colorId) => {
     const color = colors.value.find((c) => c.id === colorId);
     if (color) {
         color.locked = !color.locked;
-        savePaletteToLocalStorage();
+        savePalette();
     }
 };
 
-const savePaletteToLocalStorage = () => {
+const savePalette = () => {
     localStorage.setItem('currentPalette', JSON.stringify(colors.value));
     localStorage.setItem('colorCount', colorCount.value.toString());
 };
 
-const loadPaletteFromLocalStorage = () => {
+const loadPalette = () => {
     const saved = localStorage.getItem('currentPalette');
     const savedCount = localStorage.getItem('colorCount');
 
@@ -132,11 +137,11 @@ const loadPaletteFromLocalStorage = () => {
         try {
             colors.value = JSON.parse(saved);
         } catch (e) {
-            console.error('Failed to load palette:', e);
-            generateNewPalette();
+            console.error('Ошибка загрузки:', e);
+            generatePalette();
         }
     } else {
-        generateNewPalette();
+        generatePalette();
     }
 };
 
@@ -145,107 +150,120 @@ watch(colorCount, () => {
 });
 
 onMounted(() => {
-    loadPaletteFromLocalStorage();
+    loadPalette();
 });
 </script>
 
 <style scoped>
-.generator-view {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem;
+.generator-page {
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.header {
-    text-align: center;
-    margin-bottom: 2rem;
+.page-header {
+  text-align: center;
+  margin-bottom: 30px;
 }
 
-.header h1 {
-    margin: 0 0 0.5rem 0;
-    font-size: 2.5rem;
-    color: #212529;
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 8px;
 }
 
-.header p {
-    margin: 0;
-    color: #6c757d;
-    font-size: 1.1rem;
+.page-header p {
+  font-size: 16px;
+  color: #666666;
 }
 
-.controls {
-    display: flex;
-    gap: 1.5rem;
-    margin-bottom: 2rem;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
+.controls-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
 }
 
 .control-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .control-group label {
-    font-weight: 500;
-    font-size: 0.9rem;
-    color: #495057;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333333;
+  text-align: center;
 }
 
-.button-group {
-    display: flex;
-    gap: 0.5rem;
+.number-buttons, .format-buttons {
+  display: flex;
+  gap: 8px;
 }
 
-.button-group button {
-    padding: 0.5rem 1rem;
-    border: 2px solid #dee2e6;
-    background: white;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-size: 0.9rem;
+.number-buttons button, .format-buttons button {
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  background: #f5f5f5;
+  border-radius: 4px;
+  color: #333333;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
 }
 
-.button-group button:hover {
-    border-color: #007bff;
-    color: #007bff;
+.number-buttons button:hover, .format-buttons button:hover {
+  background: #e0e0e0;
 }
 
-.button-group button.active {
-    background: #007bff;
-    border-color: #007bff;
-    color: white;
+.number-buttons button.active, .format-buttons button.active {
+  background: #2196f3;
+  border-color: #2196f3;
+  color: white;
 }
 
 .generate-button {
-    padding: 0.75rem 2rem;
-    background: #28a745;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 1.1rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.2s;
+  background: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 
 .generate-button:hover {
-    background: #218838;
+  background: #45a049;
 }
 
-.palette-display {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 2rem;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+.palette-section {
+  margin-bottom: 30px;
 }
 
-.advanced-section {
-    margin-top: 2rem;
+.palette-container {
+  display: flex;
+  gap: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+}
+
+@media (max-width: 768px) {
+  .palette-container {
+    flex-direction: column;
+  }
+}
+
+.preview-section {
+  margin-top: 30px;
 }
 </style>

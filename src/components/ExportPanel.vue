@@ -1,33 +1,36 @@
+
 <template>
     <div class="export-panel">
-        <h3>Экспорт палитры</h3>
-
-        <div class="export-format-selector">
-            <label>
-                <input type="radio" value="css" v-model="selectedFormat" />
-                CSS-переменные
-            </label>
-            <label>
-                <input type="radio" value="scss" v-model="selectedFormat" />
-                SCSS-переменные
-            </label>
-            <label>
-                <input type="radio" value="tailwind" v-model="selectedFormat" />
-                Конфиг Tailwind
-            </label>
-            <label>
-                <input type="radio" value="json" v-model="selectedFormat" />
-                JSON
-            </label>
+        <div class="panel-header">
+            <h3>Экспорт цветов</h3>
+            <p>Выберите формат и скопируйте код</p>
         </div>
 
-        <div class="export-preview">
-            <pre><code>{{ exportCode }}</code></pre>
+        <div class="format-selector">
+            <div class="format-options">
+                <label class="format-option" v-for="option in exportOptions" :key="option.id">
+                    <input 
+                        type="radio" 
+                        :value="option.id" 
+                        v-model="selectedFormat"
+                        class="format-input"
+                    />
+                    <span class="format-label">{{ option.name }}</span>
+                </label>
+            </div>
         </div>
 
-        <button class="copy-button" @click="copyExportCode">
-            📋 Скопировать в буфер
-        </button>
+        <div class="code-section">
+            <div class="code-header">
+                <span>Код:</span>
+                <button class="copy-button" @click="copyExportCode">
+                    Копировать
+                </button>
+            </div>
+            <div class="code-container">
+                <pre class="code"><code>{{ exportCode }}</code></pre>
+            </div>
+        </div>
     </div>
 </template>
 
@@ -46,8 +49,15 @@ const emit = defineEmits(['notify']);
 
 const selectedFormat = ref('css');
 
+const exportOptions = [
+    { id: 'css', name: 'CSS' },
+    { id: 'scss', name: 'SCSS' },
+    { id: 'tailwind', name: 'Tailwind' },
+    { id: 'json', name: 'JSON' },
+];
+
 const exportCode = computed(() => {
-    if (!props.colors || props.colors.length === 0) return '';
+    if (!props.colors || props.colors.length === 0) return '// Нет данных для экспорта';
 
     switch (selectedFormat.value) {
         case 'css':
@@ -81,99 +91,126 @@ const generateSCSSVariables = () => {
 };
 
 const generateTailwindConfig = () => {
-    let code =
-        'module.exports = {\n  theme: {\n    extend: {\n      colors: {\n';
+    let code = 'module.exports = {\n  theme: {\n    extend: {\n      colors: {\n';
     props.colors.forEach((color, index) => {
-        code += `        'palette-${index + 1}': '${color.hex}',\n`;
+        code += `        'color-${index + 1}': '${color.hex}',\n`;
     });
     code += '      }\n    }\n  }\n}';
     return code;
 };
 
 const generateJSON = () => {
-    const palette = {};
-    props.colors.forEach((color, index) => {
-        palette[`color${index + 1}`] = color.hex;
-    });
+    const palette = {
+        colors: props.colors.map((color, index) => ({
+            id: index + 1,
+            hex: color.hex,
+            locked: color.locked
+        }))
+    };
     return JSON.stringify(palette, null, 2);
 };
 
 const copyExportCode = async () => {
     const success = await copyToClipboard(exportCode.value);
     if (success) {
-        emit('notify', 'Код палитры скопирован в буфер обмена!');
+        emit('notify', 'Код скопирован');
     } else {
-        emit('notify', 'Не удалось скопировать код');
+        emit('notify', 'Ошибка при копировании');
     }
 };
 </script>
 
 <style scoped>
 .export-panel {
-    padding: 1.5rem;
-    border: 1px solid #dee2e6;
-    border-radius: 8px;
-    background: white;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
 }
 
-.export-panel h3 {
-    margin-top: 0;
-    margin-bottom: 1rem;
+.panel-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 4px;
 }
 
-.export-format-selector {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1rem;
-    flex-wrap: wrap;
+.panel-header p {
+  font-size: 14px;
+  color: #666666;
+  margin-bottom: 20px;
 }
 
-.export-format-selector label {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    cursor: pointer;
+.format-selector {
+  margin-bottom: 20px;
 }
 
-.export-format-selector input[type='radio'] {
-    cursor: pointer;
+.format-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.export-preview {
-    background: #f8f9fa;
-    border: 1px solid #dee2e6;
-    border-radius: 4px;
-    padding: 1rem;
-    margin-bottom: 1rem;
-    max-height: 300px;
-    overflow-y: auto;
+.format-option {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
 }
 
-.export-preview pre {
-    margin: 0;
-    font-family: 'Courier New', monospace;
-    font-size: 0.9rem;
-    white-space: pre-wrap;
-    word-wrap: break-word;
+.format-input {
+  margin-right: 8px;
 }
 
-.export-preview code {
-    color: #212529;
+.format-label {
+  font-size: 14px;
+  color: #333333;
+}
+
+.code-section {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 20px;
+}
+
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #333333;
 }
 
 .copy-button {
-    width: 100%;
-    padding: 0.75rem;
-    background: #007bff;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background 0.2s;
+  background: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 
 .copy-button:hover {
-    background: #0056b3;
+  background: #45a049;
+}
+
+.code-container {
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 16px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.code {
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #333333;
+  white-space: pre-wrap;
+  word-wrap: break-word;
 }
 </style>

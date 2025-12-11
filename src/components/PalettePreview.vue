@@ -1,45 +1,36 @@
-<template>
-    <div class="palette-preview" :class="{ dark: isDarkBackground }">
-        <h3>Предпросмотр интерфейса</h3>
-        <div class="preview-container">
-            <div class="preview-section">
-                <h4 class="preview-heading" :style="{ color: colors[0]?.hex }">
-                    Пример заголовка
-                </h4>
-                <p class="preview-text">
-                    Пример текста, чтобы увидеть, как ваша палитра выглядит в
-                    интерфейсе.
-                </p>
-            </div>
 
-            <div class="preview-section">
-                <button class="preview-button" :style="buttonStyle">
+<template>
+    <div class="preview-panel" :class="{ 'dark-mode': isDark }">
+        <div class="preview-header">
+            <h3>Предпросмотр в интерфейсе</h3>
+            <button class="mode-toggle" @click="toggleMode">
+                {{ isDark ? 'Светлый режим' : 'Темный режим' }}
+            </button>
+        </div>
+        
+        <div class="preview-content">
+            <div class="preview-block">
+                <h4 :style="{ color: colors[0]?.hex }">Заголовок страницы</h4>
+                <p>Это пример текста, который показывает, как будут выглядеть цвета в реальном интерфейсе.</p>
+            </div>
+            
+            <div class="preview-block">
+                <button class="primary-btn" :style="buttonStyle">
                     Основная кнопка
                 </button>
-                <button
-                    class="preview-button secondary"
-                    :style="secondaryButtonStyle"
-                >
-                    Вторичная кнопка
+                <button class="secondary-btn" :style="secondaryButtonStyle">
+                    Второстепенная кнопка
                 </button>
             </div>
-
-            <div class="preview-section">
-                <div class="preview-card" :style="cardStyle">
-                    <h5 :style="{ color: colors[0]?.hex }">
-                        Заголовок карточки
-                    </h5>
-                    <p>Содержимое карточки с применёнными цветами палитры.</p>
-                    <a href="#" :style="{ color: colors[1]?.hex }"
-                        >Узнать больше →</a
-                    >
+            
+            <div class="preview-block">
+                <div class="card" :style="cardStyle">
+                    <h5 :style="{ color: colors[1]?.hex }">Карточка</h5>
+                    <p>Содержимое карточки с примерами использования цветов из палитры.</p>
+                    <a href="#" :style="{ color: colors[2]?.hex }">Ссылка</a>
                 </div>
             </div>
         </div>
-
-        <button class="toggle-background" @click="toggleBackground">
-            {{ isDarkBackground ? 'Светлая тема' : 'Тёмная тема' }}
-        </button>
     </div>
 </template>
 
@@ -53,135 +44,160 @@ const props = defineProps({
     },
 });
 
-const isDarkBackground = ref(false);
+const isDark = ref(false);
 
 const buttonStyle = computed(() => ({
-    backgroundColor: props.colors[0]?.hex || '#007bff',
-    borderColor: props.colors[0]?.hex || '#007bff',
+    backgroundColor: props.colors[0]?.hex || '#2196f3',
     color: '#ffffff',
 }));
 
 const secondaryButtonStyle = computed(() => ({
-    backgroundColor: 'transparent',
-    borderColor: props.colors[1]?.hex || '#6c757d',
-    color: props.colors[1]?.hex || '#6c757d',
+    borderColor: props.colors[1]?.hex || '#666666',
+    color: props.colors[1]?.hex || '#666666',
 }));
 
 const cardStyle = computed(() => ({
-    borderColor: props.colors[2]?.hex || '#dee2e6',
-    backgroundColor: isDarkBackground.value
-        ? 'rgba(255, 255, 255, 0.05)'
-        : 'white',
+    backgroundColor: isDark.value ? '#333333' : '#ffffff',
+    borderColor: props.colors[2]?.hex || '#dddddd',
 }));
 
-const toggleBackground = () => {
-    isDarkBackground.value = !isDarkBackground.value;
+const toggleMode = () => {
+    isDark.value = !isDark.value;
 };
 </script>
 
 <style scoped>
-.palette-preview {
-    padding: 2rem;
-    border-radius: 8px;
-    background: #f8f9fa;
-    transition: background 0.3s;
+.preview-panel {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
 }
 
-.palette-preview.dark {
-    background: #1a1a1a;
-    color: #ffffff;
+.preview-panel.dark-mode {
+  background: #1a1a1a;
+  color: #ffffff;
 }
 
-.palette-preview h3 {
-    margin-top: 0;
-    margin-bottom: 1.5rem;
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
 }
 
-.preview-container {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+.preview-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #000000;
+  margin: 0;
 }
 
-.preview-section {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    align-items: center;
+.preview-panel.dark-mode .preview-header h3 {
+  color: #ffffff;
 }
 
-.preview-heading {
-    margin: 0;
-    font-size: 1.5rem;
-    font-weight: bold;
+.mode-toggle {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: #333333;
+  cursor: pointer;
+  transition: all 0.2s;
 }
 
-.preview-text {
-    margin: 0;
-    flex: 1;
+.preview-panel.dark-mode .mode-toggle {
+  background: #333333;
+  border-color: #555555;
+  color: #ffffff;
 }
 
-.preview-button {
-    padding: 0.5rem 1.5rem;
-    border: 2px solid;
-    border-radius: 4px;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: opacity 0.2s;
+.mode-toggle:hover {
+  background: #e0e0e0;
 }
 
-.preview-button:hover {
-    opacity: 0.8;
+.preview-panel.dark-mode .mode-toggle:hover {
+  background: #444444;
 }
 
-.preview-button.secondary {
-    background: transparent;
+.preview-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.preview-card {
-    flex: 1;
-    min-width: 250px;
-    padding: 1.5rem;
-    border: 2px solid;
-    border-radius: 8px;
-    transition: background 0.3s;
+.preview-block {
+  padding: 16px;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
 }
 
-.preview-card h5 {
-    margin-top: 0;
-    margin-bottom: 0.5rem;
+.preview-panel.dark-mode .preview-block {
+  border-color: #444444;
 }
 
-.preview-card p {
-    margin: 0.5rem 0;
+.preview-block h4 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  font-weight: 600;
 }
 
-.preview-card a {
-    text-decoration: none;
-    font-weight: 500;
+.preview-block h5 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  font-weight: 600;
 }
 
-.toggle-background {
-    margin-top: 1rem;
-    padding: 0.5rem 1rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    background: white;
-    cursor: pointer;
-    transition: background 0.2s;
+.preview-block p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #666666;
+  margin-bottom: 16px;
 }
 
-.dark .toggle-background {
-    background: #333;
-    color: white;
-    border-color: #555;
+.preview-panel.dark-mode .preview-block p {
+  color: #cccccc;
 }
 
-.toggle-background:hover {
-    background: #e9ecef;
+.primary-btn, .secondary-btn {
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  margin-right: 12px;
+  transition: opacity 0.2s;
 }
 
-.dark .toggle-background:hover {
-    background: #444;
+.primary-btn:hover, .secondary-btn:hover {
+  opacity: 0.9;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 2px solid;
+}
+
+.card {
+  padding: 20px;
+  border: 2px solid;
+  border-radius: 8px;
+}
+
+.preview-panel.dark-mode .card {
+  background: #2a2a2a;
+}
+
+.card a {
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.card a:hover {
+  text-decoration: underline;
 }
 </style>
