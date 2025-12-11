@@ -1,7 +1,8 @@
+
 <template>
   <Transition name="notification">
-    <div v-if="show" class="notification" :class="type">
-      {{ message }}
+    <div v-if="show" class="notification" :class="`notification-${type}`">
+      <span class="notification-text">{{ message }}</span>
     </div>
   </Transition>
 </template>
@@ -16,11 +17,11 @@ const props = defineProps({
   },
   duration: {
     type: Number,
-    default: 2000
+    default: 3000
   },
   type: {
     type: String,
-    default: 'success'
+    default: 'info'
   }
 });
 
@@ -39,37 +40,46 @@ watch(() => props.message, (newMessage) => {
 <style scoped>
 .notification {
   position: fixed;
-  top: 2rem;
-  right: 2rem;
-  padding: 1rem 1.5rem;
-  border-radius: 8px;
-  background: #28a745;
+  top: 20px;
+  right: 20px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: #333;
   color: white;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   z-index: 1000;
-  font-weight: 500;
+  font-size: 14px;
+  max-width: 300px;
 }
 
-.notification.error {
-  background: #dc3545;
+.notification-success {
+  background: #4caf50;
 }
 
-.notification.info {
-  background: #17a2b8;
+.notification-error {
+  background: #f44336;
+}
+
+.notification-info {
+  background: #2196f3;
+}
+
+.notification-text {
+  display: block;
 }
 
 .notification-enter-active,
 .notification-leave-active {
-  transition: all 0.3s ease;
+  transition: opacity 0.3s, transform 0.3s;
 }
 
 .notification-enter-from {
-  transform: translateX(100%);
   opacity: 0;
+  transform: translateX(100px);
 }
 
 .notification-leave-to {
-  transform: translateY(-100%);
   opacity: 0;
+  transform: translateX(100px);
 }
 </style>

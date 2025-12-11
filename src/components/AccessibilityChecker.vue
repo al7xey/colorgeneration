@@ -1,8 +1,10 @@
+[file name]: AccessibilityChecker.vue
 <template>
     <div class="accessibility-checker">
-        <h3>Проверка доступности (WCAG)</h3>
-        <div class="checker-controls">
-            <div class="color-selector">
+        <h3>Проверка контраста</h3>
+        
+        <div class="controls">
+            <div class="color-select">
                 <label>Цвет текста:</label>
                 <select v-model="foregroundIndex">
                     <option
@@ -10,11 +12,12 @@
                         :key="color.id"
                         :value="index"
                     >
-                        Цвет {{ index + 1 }} - {{ color.hex }}
+                        Цвет {{ index + 1 }}: {{ color.hex }}
                     </option>
                 </select>
             </div>
-            <div class="color-selector">
+            
+            <div class="color-select">
                 <label>Цвет фона:</label>
                 <select v-model="backgroundIndex">
                     <option
@@ -22,48 +25,43 @@
                         :key="color.id"
                         :value="index"
                     >
-                        Цвет {{ index + 1 }} - {{ color.hex }}
+                        Цвет {{ index + 1 }}: {{ color.hex }}
                     </option>
                 </select>
             </div>
         </div>
 
-        <div class="contrast-result" v-if="foregroundColor && backgroundColor">
-            <div class="preview-box" :style="previewStyle">
-                <span>Пример текста</span>
-                <h2>Крупный текст</h2>
+        <div v-if="foregroundColor && backgroundColor" class="results">
+            <div class="preview" :style="previewStyle">
+                <div class="preview-text">
+                    <p>Пример обычного текста</p>
+                    <h4>Пример крупного текста</h4>
+                </div>
             </div>
-
+            
             <div class="metrics">
                 <div class="metric">
-                    <strong>Контрастность:</strong>
-                    <span class="ratio">{{ contrastRatio.toFixed(2) }}:1</span>
+                    <span>Коэффициент контраста:</span>
+                    <strong>{{ contrastRatio.toFixed(2) }}:1</strong>
                 </div>
-
+                
                 <div class="metric">
-                    <strong>Обычный текст:</strong>
-                    <span
-                        :class="`level level-${normalTextLevel.toLowerCase()}`"
-                    >
+                    <span>Обычный текст:</span>
+                    <span :class="`rating rating-${normalTextLevel.toLowerCase()}`">
                         {{ localizedNormalLevel }}
                     </span>
                 </div>
-
+                
                 <div class="metric">
-                    <strong>Крупный текст:</strong>
-                    <span
-                        :class="`level level-${largeTextLevel.toLowerCase()}`"
-                    >
+                    <span>Крупный текст:</span>
+                    <span :class="`rating rating-${largeTextLevel.toLowerCase()}`">
                         {{ localizedLargeLevel }}
                     </span>
                 </div>
             </div>
-
-            <div class="recommendations" v-if="normalTextLevel === 'Fail'">
-                <p>⚠️ Эти цвета не соответствуют WCAG для обычного текста.</p>
-                <p>
-                    Попробуйте увеличить контраст или скорректировать яркость.
-                </p>
+            
+            <div v-if="normalTextLevel === 'Fail'" class="warning">
+                <p>⚠️ Цвета не соответствуют стандартам доступности для обычного текста</p>
             </div>
         </div>
     </div>
@@ -123,118 +121,131 @@ const localizedLargeLevel = computed(
 
 <style scoped>
 .accessibility-checker {
-    padding: 1.5rem;
-    border: 1px solid #dee2e6;
-    border-radius: 8px;
-    background: white;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
 }
 
 .accessibility-checker h3 {
-    margin-top: 0;
-    margin-bottom: 1rem;
+  font-size: 16px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 20px;
 }
 
-.checker-controls {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-    flex-wrap: wrap;
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
 }
 
-.color-selector {
-    flex: 1;
-    min-width: 200px;
+.color-select {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.color-selector label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
+.color-select label {
+  font-size: 14px;
+  color: #333333;
+  font-weight: 500;
 }
 
-.color-selector select {
-    width: 100%;
-    padding: 0.5rem;
-    border: 1px solid #ced4da;
-    border-radius: 4px;
-    font-size: 0.9rem;
+.color-select select {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 10px;
+  font-size: 14px;
+  background: white;
+  color: #333333;
 }
 
-.contrast-result {
-    margin-top: 1.5rem;
+.results {
+  margin-top: 20px;
+  border-top: 1px solid #e0e0e0;
+  padding-top: 20px;
 }
 
-.preview-box {
-    padding: 2rem;
-    border-radius: 8px;
-    margin-bottom: 1rem;
-    text-align: center;
+.preview {
+  padding: 30px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  border: 1px solid #e0e0e0;
 }
 
-.preview-box span {
-    font-size: 1rem;
-    display: block;
-    margin-bottom: 1rem;
+.preview-text p {
+  font-size: 16px;
+  margin-bottom: 20px;
 }
 
-.preview-box h2 {
-    font-size: 1.5rem;
-    margin: 0;
+.preview-text h4 {
+  font-size: 24px;
+  margin: 0;
 }
 
 .metrics {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1rem;
-    background: #f8f9fa;
-    border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 .metric {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
 }
 
-.ratio {
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: #495057;
+.metric:last-child {
+  border-bottom: none;
 }
 
-.level {
-    padding: 0.25rem 0.75rem;
-    border-radius: 4px;
-    font-weight: bold;
-    font-size: 0.9rem;
+.metric span:first-child {
+  font-size: 14px;
+  color: #666666;
 }
 
-.level-aaa {
-    background: #28a745;
-    color: white;
+.metric strong {
+  font-size: 16px;
+  color: #000000;
 }
 
-.level-aa {
-    background: #ffc107;
-    color: #000;
+.rating {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.level-fail {
-    background: #dc3545;
-    color: white;
+.rating-aaa {
+  background: #4caf50;
+  color: white;
 }
 
-.recommendations {
-    margin-top: 1rem;
-    padding: 1rem;
-    background: #fff3cd;
-    border: 1px solid #ffc107;
-    border-radius: 4px;
-    color: #856404;
+.rating-aa {
+  background: #ff9800;
+  color: white;
 }
 
-.recommendations p {
-    margin: 0.5rem 0;
+.rating-fail {
+  background: #f44336;
+  color: white;
+}
+
+.warning {
+  background: #fff8e1;
+  border: 1px solid #ffd54f;
+  border-radius: 4px;
+  padding: 12px;
+  color: #ff6f00;
+}
+
+.warning p {
+  margin: 0;
+  font-size: 14px;
 }
 </style>
